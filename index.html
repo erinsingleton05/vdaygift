@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>I love you more</title>
+
+<style>
+:root{
+  --pink-50:#fff5f8;
+  --pink-100:#ffe4ee;
+  --pink-300:#ff9ec6;
+  --pink-500:#ff3f90;
+  --ink:#3a1a2a;
+  --card:rgba(255,255,255,.88);
+  --shadow:0 22px 70px rgba(255,63,144,.18);
+  --ring:0 0 0 3px rgba(255,63,144,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--ink);
+  overflow:hidden;
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(255,63,144,.22), transparent 60%),
+    radial-gradient(1000px 700px at 80% 30%, rgba(255,106,169,.20), transparent 55%),
+    linear-gradient(180deg, var(--pink-50), #ffffff);
+}
+
+/* Floating hearts */
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.heart{
+  position:absolute;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.9);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-120vh) scale(1.05);opacity:0}
+}
+
+/* Layout */
+.wrap{
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:grid;
+  place-items:center;
+  padding:18px; /* a bit tighter so everything fits */
+}
+.card{
+  width:min(820px,92vw);
+  background:var(--card);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  padding:22px 22px;          /* tighter padding so bottom fits */
+  text-align:center;
+  overflow:visible;
+}
+
+.title{
+  font-size:clamp(26px,5vw,50px);
+  margin:0 0 6px;
+}
+.subtitle{
+  opacity:.8;
+  margin:0 0 14px;
+}
+
+/* Buttons */
+.btnRow{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:16px;
+  min-height:66px;
+}
+button{
+  border:0;
+  padding:13px 18px;
+  border-radius:999px;
+  font-weight:750;
+  cursor:pointer;
+  box-shadow:0 14px 30px rgba(58,26,42,.12);
+  transition:transform .12s ease, filter .12s ease;
+}
+.btnYes{
+  background:linear-gradient(180deg,#ff6aa9,var(--pink-500));
+  color:#fff;
+  z-index:2;
+}
+.btnNo{
+  background:#fff;
+  border:1px solid rgba(255,63,144,.28);
+  color:var(--ink);
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(110px); /* starts beside */
+  z-index:3;
+}
+
+/* Screens */
+.screen{display:none}
+.screen.active{display:block}
+
+/* Reasons */
+.reasonsWrap{
+  max-width:720px;
+  margin:0 auto;
+  text-align:left;
+}
+.reasonCard{
+  background:linear-gradient(180deg,#fff,var(--pink-100));
+  border:1px solid rgba(255,63,144,.18);
+  border-radius:18px;
+  padding:12px 14px;   /* tighter */
+  margin:8px 0;        /* tighter */
+  box-shadow:0 14px 30px rgba(255,63,144,.10);
+}
+.reasonTitle{
+  font-weight:850;
+  margin:0;
+  font-size: 16px;
+}
+
+/* PS button pinned closer to list */
+.rowBtns{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+.smallBtn{
+  background:transparent;
+  border:1px solid rgba(255,63,144,.25);
+  box-shadow:none;
+  padding:12px 16px;
+}
+#psLine{
+  margin:10px 0 0;
+  font-weight:850;
+  font-size:18px;
+  opacity:0;
+  transition:opacity .4s ease;
+  text-align:center;
+}
+
+/* If someone has a short screen, allow scroll on page 2 only */
+@media (max-height: 750px){
+  body{ overflow:auto; }
+  .wrap{ height:auto; min-height:100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <!-- Screen 1 -->
+    <div class="screen active" id="screen1">
+      <h1 class="title">I love you more</h1>
+      <p class="subtitle">Choose wisely.</p>
+
+      <div class="btnRow" id="btnRow">
+        <button class="btnYes" id="btnYes">I love you too</button>
+        <button class="btnNo" id="btnNo">I love you more</button>
+      </div>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen" id="screen2">
+      <h2 class="title">Happy Valentines Day ❤️</h2>
+      <p class="subtitle">Reasons I love you</p>
+
+      <div class="reasonsWrap">
+        <div class="reasonCard"><p class="reasonTitle">1) You’re genuinely smart</p></div>
+        <div class="reasonCard"><p class="reasonTitle">2) You’re effortlessly funny</p></div>
+        <div class="reasonCard"><p class="reasonTitle">3) You light up every room you’re in</p></div>
+        <div class="reasonCard"><p class="reasonTitle">4) You build my confidence without even trying</p></div>
+        <div class="reasonCard"><p class="reasonTitle">5) You’re incredibly generous</p></div>
+        <div class="reasonCard"><p class="reasonTitle">6) You’re romantic in the ways that matter</p></div>
+        <div class="reasonCard"><p class="reasonTitle">7) You’re always there for me (especially with uni)</p></div>
+        <div class="reasonCard"><p class="reasonTitle">8) You feel like home</p></div>
+
+        <div class="rowBtns">
+          <button class="smallBtn" id="psBtn">One last thing…</button>
+        </div>
+        <p id="psLine">PS: I love you more ❤️</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* Floating hearts */
+const hearts=document.getElementById("hearts");
+const colors=["#ff3f90","#ff6aa9","#ff9ec6","#ffc9de"];
+function spawnHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  const c=colors[Math.random()*colors.length|0];
+  h.innerHTML=`<svg viewBox="0 0 24 24" width="100%" height="100%">
+    <path fill="${c}" d="M12 21s-7.2-4.6-9.7-9C.2 8.2 1.6 5.6 4.3 4.6c1.8-.7 3.8-.2 5.1 1.1L12 8.3l2.6-2.6c1.3-1.3 3.3-1.8 5.1-1.1 2.7 1 4.1 3.6 2 7.4C19.2 16.4 12 21 12 21z"/>
+  </svg>`;
+  const s=14+Math.random()*22;
+  h.style.width=h.style.height=s+"px";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top=100+Math.random()*20+"vh";
+  h.style.animationDuration=3+Math.random()*6+"s";
+  h.style.opacity=(0.25+Math.random()*0.6).toFixed(2);
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(spawnHeart,320);
+
+/* Screen switch */
+const screen1=document.getElementById("screen1");
+const screen2=document.getElementById("screen2");
+document.getElementById("btnYes").onclick=()=>{
+  screen1.classList.remove("active");
+  screen2.classList.add("active");
+};
+
+/* Dodging button */
+const btnNo=document.getElementById("btnNo");
+const btnRow=document.getElementById("btnRow");
+let noX=110,noY=0;
+
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+
+function moveAway(mx,my){
+  const r=btnNo.getBoundingClientRect();
+  const row=btnRow.getBoundingClientRect();
+  const cx=r.left+r.width/2;
+  const cy=r.top+r.height/2;
+  const dx=cx-mx;
+  const dy=cy-my;
+  const len=Math.hypot(dx,dy)||1;
+  const push=160;
+
+  noX=clamp(noX+(dx/len)*push,10,row.width-r.width-10);
+  noY=clamp(noY+(dy/len)*push,0,40);
+  btnNo.style.transform=`translate(${noX}px,${noY}px)`;
+}
+
+document.addEventListener("mousemove",e=>{
+  if(!screen1.classList.contains("active"))return;
+  const r=btnNo.getBoundingClientRect();
+  const d=Math.hypot(
+    r.left+r.width/2-e.clientX,
+    r.top+r.height/2-e.clientY
+  );
+  if(d<150) moveAway(e.clientX,e.clientY);
+});
+
+btnNo.onclick=e=>{
+  e.preventDefault();
+  alert("Nice try (:");
+};
+
+/* PS button */
+const psBtn=document.getElementById("psBtn");
+const psLine=document.getElementById("psLine");
+psBtn.onclick=()=>{
+  psLine.style.opacity="1";
+  psBtn.disabled=true;
+  psBtn.textContent="💗";
+};
+</script>
+</body>
+</html>
